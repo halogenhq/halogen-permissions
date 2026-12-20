@@ -4,10 +4,10 @@ Roles and permissions in a [Halogen](https://github.com/halogenhq/halogen) panel
 
 ## Installation
 
-The module has no release yet. It requires Halogen 0.5.0, which is on Halogen's `main` until its release and builds on Laravel for Go's `0.x` until Laravel 0.5.0. Add it from its repository, and `go get` takes the versions of Halogen and Laravel that its `go.mod` requires:
+The module has no release yet. It requires Halogen 0.5.0, which is on Halogen's `release/0.5` until its release, and Laravel for Go 0.4. Add it at the commit of its own `release/0.5`, since `go get` takes no branch with a slash in its name:
 
 ```shell
-go get github.com/halogenhq/halogen-permissions/go@main
+go get "github.com/halogenhq/halogen-permissions/go@$(git ls-remote https://github.com/halogenhq/halogen-permissions release/0.5 | cut -f1)"
 ```
 
 Add the plugin to the panel, in `admin/panel.go`:
