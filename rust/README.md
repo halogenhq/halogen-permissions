@@ -4,17 +4,15 @@ Roles and permissions in a [Halogen](https://github.com/halogenhq/halogen) panel
 
 ## Installation
 
-The crate has no release yet. It requires Halogen 0.5.0, which is on Halogen's `main` until its release and builds on laravel-rust's `0.x` until Laravel 0.5.0. Add the crate from its repository, with Halogen and laravel-rust from the commits that the crate's own manifest pins, in your application's `Cargo.toml`:
+The crate has no release yet. It requires Halogen 0.5.0, which is on Halogen's `release/0.5` until its release, and laravel-rust 0.4. Add the crate from its repository, and Halogen from the commit that the crate's own manifest pins, in your application's `Cargo.toml`:
 
 ```toml
 [dependencies]
-halogen-permissions = { git = "https://github.com/halogenhq/halogen-permissions" }
+halogen-permissions = { git = "https://github.com/halogenhq/halogen-permissions", branch = "release/0.5" }
 
 [patch.crates-io]
-halogen = { git = "https://github.com/halogenhq/halogen", rev = "f74fed18f2e6e700a5d286069445fe104204d7e2" }
-halogen-react = { git = "https://github.com/halogenhq/halogen", rev = "f74fed18f2e6e700a5d286069445fe104204d7e2" }
-laravel-rust = { git = "https://github.com/laravel/rust-framework", branch = "0.x" }
-laravel-rust-database-macros = { git = "https://github.com/laravel/rust-framework", branch = "0.x" }
+halogen = { git = "https://github.com/halogenhq/halogen", rev = "d5ae017259feea6503389554127b997217e74816" }
+halogen-react = { git = "https://github.com/halogenhq/halogen", rev = "d5ae017259feea6503389554127b997217e74816" }
 ```
 
 Your panel's user is a model with an integer key, which Spatie's tables keep by its morph alias. Add the plugin to the panel, in `src/admin/mod.rs`:
@@ -112,7 +110,7 @@ The plugin's texts are in its catalog, `lang/en.json`, which the Go edition matc
 |---|---|
 | 0.5 | 0.1 |
 
-Until Halogen 0.5.0 is on crates.io, the crate builds on the commits of Halogen's `main` and laravel-rust's `0.x` that its manifest pins, and the `compatibility` workflow's check of the [plugin directory](https://github.com/halogenhq/plugins), which takes Halogen's releases, waits for it. The check signs in `CheckUser`.
+Until Halogen 0.5.0 is on crates.io, the crate builds on the commit of Halogen's `release/0.5` that its manifest pins, and the `compatibility` workflow's check of the [plugin directory](https://github.com/halogenhq/plugins), which takes Halogen's releases, waits for it. The check signs in `CheckUser`.
 
 ## Development
 
