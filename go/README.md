@@ -4,10 +4,10 @@ Roles and permissions in a [Halogen](https://github.com/halogenhq/halogen) panel
 
 ## Installation
 
-The module has no release yet. It requires Halogen 0.5.0, which is on Halogen's `release/0.5` until its release, and Laravel for Go 0.4. Add it at the commit of its own `release/0.5`, since `go get` takes no branch with a slash in its name:
+The module requires Halogen 0.5 on Laravel 0.4:
 
 ```shell
-go get "github.com/halogenhq/halogen-permissions/go@$(git ls-remote https://github.com/halogenhq/halogen-permissions release/0.5 | cut -f1)"
+go get github.com/halogenhq/halogen-permissions/go@v0.1.0
 ```
 
 Add the plugin to the panel, in `admin/panel.go`:
@@ -49,7 +49,7 @@ The roles page, at `/admin/roles`, lists the panel's roles with how many abiliti
 - A note beside **Abilities** says that they are what the policies may allow the role's holders, not what they will.
 - An ability that the editor's roles don't hold shows, and can't be checked.
 - A save writes what changed, and keeps the grants that the editor doesn't hold.
-- A name that the role stores and the panel no longer checks, such as one of a renamed resource, shows under **No longer checked**, where an editor who holds it unchecks it.
+- A name that the role stores and the panel doesn't check, such as one of a renamed resource, shows under **No longer checked**, where an editor who holds it unchecks it.
 
 The hook answers each named check before its ability: it denies an ability that none of the user's roles holds, and leaves every other to the ability, so a granted `update` still meets its owner and state rules. A function that you pass without `ability.New`, or a policy function as it is, has no name, so no role grants it and the hook leaves it alone. The [authorization guide](https://github.com/halogenhq/halogen/blob/main/docs/go/resources/authorization.md#list-the-abilities-that-the-panel-checks) says how to name one. The panel's own access is one of them when `NewPanel` takes a named ability, and in a panel without tenants a user then enters the panel only through a role that holds it.
 
@@ -69,7 +69,7 @@ The roles page's policy is `RolePolicy`, whose abilities a role grants like any 
 | `RolePolicy::update` | Edit a role, except the super-admin role and, under a tenant, the application's roles, which are a super admin's |
 | `RolePolicy::delete` | Delete a role, except the super-admin role, which nobody deletes, and, under a tenant, the application's roles |
 
-The Rust edition names them the same. Give a policy of your own another `Owner` than `RolePolicy`, since one grant would answer both.
+Halogen for Laravel Rust names them the same. Give a policy of your own another `Owner` than `RolePolicy`, since one grant would answer both.
 
 ## Panels and tenants
 
