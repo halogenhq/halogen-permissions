@@ -4,15 +4,10 @@ Roles and permissions in a [Halogen](https://github.com/halogenhq/halogen) panel
 
 ## Installation
 
-The crate has no release yet. It requires Halogen 0.5.0, which is on Halogen's `release/0.5` until its release, and laravel-rust 0.4. Add the crate from its repository, and Halogen from the commit that the crate's own manifest pins, in your application's `Cargo.toml`:
+The crate requires Halogen 0.5 on Laravel 0.4:
 
-```toml
-[dependencies]
-halogen-permissions = { git = "https://github.com/halogenhq/halogen-permissions", branch = "release/0.5" }
-
-[patch.crates-io]
-halogen = { git = "https://github.com/halogenhq/halogen", rev = "47c2a36d374e32ed2ad3f83c45e20cdaaf7d00f3" }
-halogen-react = { git = "https://github.com/halogenhq/halogen", rev = "47c2a36d374e32ed2ad3f83c45e20cdaaf7d00f3" }
+```shell
+cargo add halogen-permissions
 ```
 
 Your panel's user is a model with an integer key, which Spatie's tables keep by its morph alias. Add the plugin to the panel, in `src/admin/mod.rs`:
@@ -56,7 +51,7 @@ The roles page, at `/admin/roles`, lists the panel's roles with how many abiliti
 - A note beside **Abilities** says that they are what the policies may allow the role's holders, not what they will.
 - An ability that the editor's roles don't hold shows, and can't be checked.
 - A save writes what changed, and keeps the grants that the editor doesn't hold.
-- A name that the role stores and the panel no longer checks, such as one of a renamed resource, shows under **No longer checked**, where any editor of the role unchecks it.
+- A name that the role stores and the panel doesn't check, such as one of a renamed resource, shows under **No longer checked**, where any editor of the role unchecks it.
 
 The hook answers each named check before its policy: a super admin holds every ability, and the policy still decides, so a policy's state and owner rules hold for everyone. A user whose roles don't hold an ability is denied it, and the policy decides the rest. A check that you pass without `halogen::ability!`, or a closure, has no name, so no role grants it and the hook leaves it alone. The [authorization guide](https://github.com/halogenhq/halogen/blob/main/docs/rust/resources/authorization.md#list-the-abilities-that-the-panel-checks) says how to name one. The panel's own access is one of them when `Panel::new` takes a named ability, and in a panel without tenants a user then enters the panel only through a role that holds it.
 
@@ -76,7 +71,7 @@ The roles page's policy is `RolePolicy`, whose abilities a role grants like any 
 | `RolePolicy::update` | Edit a role, except the super-admin role and, under a tenant, the application's roles, which are a super admin's |
 | `RolePolicy::delete` | Delete a role, except the super-admin role, which nobody deletes, and, under a tenant, the application's roles |
 
-The Go edition names them the same. Give a policy of your own another owner than `RolePolicy`, since one grant would answer both.
+Halogen for Laravel Go names them the same. Give a policy of your own another owner than `RolePolicy`, since one grant would answer both.
 
 ## Panels and tenants
 
@@ -102,7 +97,7 @@ laravel-permission reads its settings from the environment, such as `PERMISSION_
 
 `Permissions::cluster::<C>()` files the roles page in a cluster instead of a sidebar group.
 
-The plugin's texts are in its catalog, `lang/en.json`, which the Go edition matches key for key.
+The plugin's texts are in its catalog, `lang/en.json`, which Halogen for Laravel Go matches key for key.
 
 ## Compatibility
 
@@ -110,7 +105,7 @@ The plugin's texts are in its catalog, `lang/en.json`, which the Go edition matc
 |---|---|
 | 0.5 | 0.1 |
 
-Until Halogen 0.5.0 is on crates.io, the crate builds on the commit of Halogen's `release/0.5` that its manifest pins, and the `compatibility` workflow's check of the [plugin directory](https://github.com/halogenhq/plugins), which takes Halogen's releases, waits for it. The check signs in `CheckUser`.
+The `compatibility` workflow runs the [plugin directory](https://github.com/halogenhq/plugins)'s check on each Halogen release that the crate allows. The check signs in `CheckUser`.
 
 ## Development
 
@@ -126,8 +121,6 @@ DATABASE_URL=mariadb://root@127.0.0.1/permissions cargo test
 ```
 
 halogen enables laravel-rust's `database` feature, which compiles only beside a driver, and leaves the driver to the application. The tests take SQLite's, PostgreSQL's and MySQL's, which serves MariaDB too, from the dev-dependencies, and a check of the crate alone takes SQLite's through the `database-sqlite` feature, as its workflows and docs.rs do.
-
-crates.io trusts the `release` workflow once it has the crate, so publish the first version by hand with an API token, before its tag. Then name the repository, `release.yml` and the `release` environment as the crate's trusted publisher.
 
 ## License
 
