@@ -4,6 +4,12 @@ All notable changes to `halogen-permissions` are documented in this file. The fo
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-21
+
+### Fixed
+
+- `CheckUser` implements `Default` in Rust, as the plugin directory's check signs in its default value.
+
 ## [0.1.0] - 2026-12-21
 
 ### Added
@@ -19,5 +25,6 @@ All notable changes to `halogen-permissions` are documented in this file. The fo
 - The catalog speaks English and Vietnamese in the request's locale, and `catalog_translations::<PermissionsText>` (`CatalogTranslations(permissions.Catalog, ...)`) rewords it or adds a locale.
 - `CheckUser` is the user whom the plugin directory's check signs in.
 
-[Unreleased]: https://github.com/halogenhq/halogen-permissions/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/halogenhq/halogen-permissions/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/halogenhq/halogen-permissions/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/halogenhq/halogen-permissions/releases/tag/v0.1.0
