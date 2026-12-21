@@ -1,6 +1,6 @@
 [package]
 name = "halogen-permissions"
-version = "0.1.0"
+version = "0.1.1"
 description = "Roles and permissions in a Halogen panel, over spatie-laravel-permission: a roles page whose form grants the panel's abilities, and roles given to the users."
 readme = "README.md"
 edition = "2024"
